@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+tools/.cache/
+.DS_Store
+cafe-api/.prod-staff-token
+.report.tmp.html
+# local-only: private demo guide (has account details) and its framed screenshots, local-run screenshots
+report/
+screenshots/pf-*
+screenshots/local-*

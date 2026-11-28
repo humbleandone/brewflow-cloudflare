@@ -1,0 +1,141 @@
+{
+  "front": "http://127.0.0.1:8788",
+  "api": "http://127.0.0.1:8787",
+  "orderId": "027d492a-05c0-448a-84e0-099448e645f1",
+  "closedOrderStatus": 409,
+  "frames": [
+    {
+      "ms": 0,
+      "dir": "open",
+      "data": "ws://127.0.0.1:8787/api/live"
+    },
+    {
+      "ms": 33,
+      "dir": "↓",
+      "data": {
+        "type": "hello",
+        "role": "customer",
+        "orderId": null
+      }
+    },
+    {
+      "ms": 1015,
+      "dir": "open",
+      "data": "ws://127.0.0.1:8787/api/live"
+    },
+    {
+      "ms": 1038,
+      "dir": "↓",
+      "data": {
+        "type": "hello",
+        "role": "customer",
+        "orderId": null
+      }
+    },
+    {
+      "ms": 3571,
+      "dir": "open",
+      "data": "ws://127.0.0.1:8787/api/live?order=027d492a-05c0-448a-84e0-099448e645f1"
+    },
+    {
+      "ms": 3574,
+      "dir": "↓",
+      "data": {
+        "type": "hello",
+        "role": "customer",
+        "orderId": "027d492a-05c0-448a-84e0-099448e645f1"
+      }
+    },
+    {
+      "ms": 6705,
+      "dir": "↓",
+      "data": {
+        "type": "order",
+        "order": {
+          "id": "027d492a-05c0-448a-84e0-099448e645f1",
+          "number": 5,
+          "itemId": 1,
+          "itemName": "Латте",
+          "qty": 2,
+          "unitPrice": 8500,
+          "total": 17000,
+          "customerName": "Болд",
+          "note": "Нэг нь чихэргүй",
+          "status": "preparing",
+          "createdAt": "2026-11-28T11:48:34.248Z",
+          "updatedAt": "2026-11-28T11:48:37.394Z"
+        }
+      }
+    },
+    {
+      "ms": 7902,
+      "dir": "↓",
+      "data": {
+        "type": "order",
+        "order": {
+          "id": "027d492a-05c0-448a-84e0-099448e645f1",
+          "number": 5,
+          "itemId": 1,
+          "itemName": "Латте",
+          "qty": 2,
+          "unitPrice": 8500,
+          "total": 17000,
+          "customerName": "Болд",
+          "note": "Нэг нь чихэргүй",
+          "status": "ready",
+          "createdAt": "2026-11-28T11:48:34.248Z",
+          "updatedAt": "2026-11-28T11:48:38.591Z"
+        }
+      }
+    },
+    {
+      "ms": 10020,
+      "dir": "↓",
+      "data": {
+        "type": "settings",
+        "settings": {
+          "cafeName": "BrewFlow Coffee",
+          "tagline": "Захиалаад, бэлэн болохыг шууд хар",
+          "hours": "08:00 – 20:00",
+          "announcement": "Өнөөдөр бүх латте 10% хямд ☕ Матча латте шинээр нэмэгдлээ!",
+          "accepting": false
+        }
+      }
+    },
+    {
+      "ms": 10670,
+      "dir": "↓",
+      "data": {
+        "type": "settings",
+        "settings": {
+          "cafeName": "BrewFlow Coffee",
+          "tagline": "Захиалаад, бэлэн болохыг шууд хар",
+          "hours": "08:00 – 20:00",
+          "announcement": "Өнөөдөр бүх латте 10% хямд ☕ Матча латте шинээр нэмэгдлээ!",
+          "accepting": true
+        }
+      }
+    },
+    {
+      "ms": 10786,
+      "dir": "↓",
+      "data": {
+        "type": "order",
+        "order": {
+          "id": "027d492a-05c0-448a-84e0-099448e645f1",
+          "number": 5,
+          "itemId": 1,
+          "itemName": "Латте",
+          "qty": 2,
+          "unitPrice": 8500,
+          "total": 17000,
+          "customerName": "Болд",
+          "note": "Нэг нь чихэргүй",
+          "status": "collected",
+          "createdAt": "2026-11-28T11:48:34.248Z",
+          "updatedAt": "2026-11-28T11:48:41.475Z"
+        }
+      }
+    }
+  ]
+}

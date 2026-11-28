@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ — BrewFlow</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/runtime-config.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body class="admin">
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>Админ</span></a>
+    <nav class="nav" aria-label="Хуудас">
+      <a href="/">Цэс</a>
+      <a href="/kitchen.html">Гал тогоо</a>
+      <a href="/admin.html" aria-current="page">Админ</a>
+    </nav>
+  </header>
+
+  <form id="login" class="login card" hidden>
+    <h1>Ажилтны нэвтрэлт</h1>
+    <label>Ажилтны токен <input name="token" type="password" required autocomplete="current-password"></label>
+    <p id="login-error" class="error" role="alert" hidden></p>
+    <button class="primary" type="submit">Нэвтрэх</button>
+  </form>
+
+  <main id="panel" class="wrap admin-grid" hidden>
+    <form id="settings" class="card">
+      <h2>Дэлгэцийн тохиргоо <span class="tag">KV</span></h2>
+      <p class="muted small">Хэрэглэгчийн хуудас нээгдэх бүрт уншина. Бусад байршилд ~60 секундэд тархана.</p>
+      <label>Кофе шопын нэр <input name="cafeName" required maxlength="40"></label>
+      <label>Уриа <input name="tagline" maxlength="80"></label>
+      <label>Ажиллах цаг <input name="hours" required maxlength="40"></label>
+      <label>Зарлал (хоосон бол харагдахгүй) <textarea name="announcement" maxlength="160" rows="2"></textarea></label>
+      <label class="switch"><input type="checkbox" name="accepting"> Захиалга авч байна</label>
+      <p id="settings-result" class="small" role="status"></p>
+      <button class="primary" type="submit">Хадгалах</button>
+    </form>
+
+    <section class="card">
+      <h2>Цэсний зураг <span class="tag">R2</span> <span class="tag">D1</span></h2>
+      <p class="muted small">Зургийн байт R2-д, түлхүүр нь D1-ийн <code>menu_items.image_key</code>-д. JPEG / PNG / WebP, 2 MB хүртэл.</p>
+      <div id="photos" class="photo-list"></div>
+    </section>
+  </main>
+</body>
+</html>

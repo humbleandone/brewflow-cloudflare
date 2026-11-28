@@ -1,0 +1,39 @@
+// cafe-api: the API Worker. It owns every server decision and every binding.
+// It returns JSON, image bytes or a WebSocket — never HTML (the UI lives in cafe-front).
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "cafe-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+
+  // Public, non-secret settings. Exact browser origins CORS may allow (comma-separated).
+  "vars": {
+    "FRONTEND_ORIGINS": "http://127.0.0.1:8788,http://localhost:8788,https://cafe-front.cafe-front.workers.dev"
+  },
+
+  // D1 — menu and orders (rows you query). Create: npx wrangler d1 create cafedb
+  "d1_databases": [
+    { "binding": "DB", "database_name": "cafedb", "database_id": "625a6ec8-cdec-41c9-b0fa-2d84908e2094", "migrations_dir": "migrations" }
+  ],
+
+  // R2 — menu photo bytes (private bucket, served through /api/media/:key). Create: npx wrangler r2 bucket create cafe-images
+  "r2_buckets": [
+    { "binding": "IMAGES", "bucket_name": "cafe-images" }
+  ],
+
+  // KV — read-mostly display settings (name, hours, banner, open/closed). Create: npx wrangler kv namespace create SETTINGS
+  "kv_namespaces": [
+    { "binding": "SETTINGS", "id": "76144ff5661c42b0927fdd2f14eb2f91" }
+  ],
+
+  // Durable Object — one live room for the café: kitchen + customer WebSockets.
+  "durable_objects": {
+    "bindings": [{ "name": "ROOM", "class_name": "CafeRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CafeRoom"] }]
+
+  // Secrets never go here. Local: cafe-api/.dev.vars   Production: npx wrangler secret put STAFF_TOKEN
+}

@@ -1,0 +1,7 @@
+# Response headers for every file of cafe-front. connect-src lists the API for fetch (http/https)
+# and the live room (ws/wss); img-src lists it for R2 photos served by /api/media/.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: http://127.0.0.1:8787 http://localhost:8787 https://cafe-api.cafe-front.workers.dev; connect-src 'self' http://127.0.0.1:8787 ws://127.0.0.1:8787 http://localhost:8787 ws://localhost:8787 https://cafe-api.cafe-front.workers.dev wss://cafe-api.cafe-front.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

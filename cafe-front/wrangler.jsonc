@@ -1,0 +1,9 @@
+// cafe-front: assets-only Worker (same approach as the class repo). No code, no bindings,
+// no secrets — everything in ./public is downloadable by anyone.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "cafe-front",
+  "compatibility_date": "2026-11-20",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "observability": { "enabled": true }
+}

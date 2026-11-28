@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrewFlow — Кофе захиалга</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/runtime-config.js"></script>
+  <script type="module" src="/js/customer.js"></script>
+</head>
+<body class="customer">
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34"><span id="cafe-name">BrewFlow</span></a>
+    <nav class="nav" aria-label="Хуудас">
+      <a href="/" aria-current="page">Цэс</a>
+      <a href="/kitchen.html">Гал тогоо</a>
+      <a href="/admin.html">Админ</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow"><span id="open-state" class="pill">…</span> <span id="hours"></span></p>
+      <h1 id="tagline">Захиалаад, бэлэн болохыг шууд хар</h1>
+    </div>
+    <p id="my-orders" class="my-orders" hidden></p>
+  </section>
+  <p id="announcement" class="announcement" hidden></p>
+
+  <main id="view" class="wrap">
+    <div class="loading">Цэс ачаалж байна…</div>
+  </main>
+
+  <dialog id="order-dialog" class="sheet" aria-labelledby="order-title">
+    <form id="order-form" method="dialog">
+      <img id="order-photo" class="sheet-photo" alt="">
+      <div class="sheet-body">
+        <h2 id="order-title">—</h2>
+        <p id="order-desc" class="muted"></p>
+        <label>Таны нэр <span class="muted">(дуудахад хэрэглэнэ)</span>
+          <input name="customerName" required maxlength="40" autocomplete="given-name" placeholder="Жишээ нь: Болд">
+        </label>
+        <div class="row">
+          <label>Тоо
+            <select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          </label>
+          <label class="grow">Тэмдэглэл <span class="muted">(заавал биш)</span>
+            <input name="note" maxlength="120" placeholder="Чихэргүй, oat сүүтэй…">
+          </label>
+        </div>
+        <p id="order-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="ghost" value="cancel" id="order-cancel">Болих</button>
+          <button type="submit" class="primary" id="order-submit">Захиалах · <span id="order-total"></span></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

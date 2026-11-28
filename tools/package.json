@@ -1,0 +1,15 @@
+{
+  "name": "brewflow-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "photos": "node make-photos.mjs",
+    "shots": "node shots.mjs",
+    "pdf": "node pdf.mjs"
+  },
+  "dependencies": {
+    "marked": "^18.3.0",
+    "puppeteer-core": "^25.19.0",
+    "qrcode": "^1.5.4"
+  }
+}

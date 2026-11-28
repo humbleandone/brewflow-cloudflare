@@ -1,0 +1,14 @@
+{
+  "name": "@cafe/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8787",
+    "check": "node --check src/index.js && node --check src/room.js",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply cafedb --local",
+    "db:migrate:remote": "wrangler d1 migrations apply cafedb --remote",
+    "deploy": "wrangler deploy"
+  }
+}

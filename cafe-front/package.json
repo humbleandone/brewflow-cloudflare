@@ -1,0 +1,11 @@
+{
+  "name": "@cafe/front",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8788",
+    "check": "node --check public/js/api.js && node --check public/js/customer.js && node --check public/js/kitchen.js && node --check public/js/admin.js",
+    "deploy": "wrangler deploy"
+  }
+}
